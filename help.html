@@ -249,6 +249,30 @@
     .screen-rule.selected .screen-toggle { background: #5e9aff; }
     .screen-rule.selected .screen-toggle::before { margin-inline-start: auto; }
     .screen-card figcaption { margin: 6px 0 0; color: var(--muted); font-size: .8125rem; }
+    .screen-preview .screen-note {
+      margin: 0 0 10px;
+      padding: 7px;
+      border-radius: 8px;
+      background: #253650;
+      color: #d3e3fc;
+    }
+    .screen-action {
+      margin-inline-start: auto;
+      padding: 3px 6px;
+      border: 1px solid #547aac;
+      border-radius: 7px;
+      color: #c3ddff;
+      white-space: nowrap;
+    }
+    .screen-log-filters { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .screen-log {
+      padding: 8px;
+      border: 1px solid #354258;
+      border-radius: 10px;
+      background: #1b2637;
+    }
+    .screen-log .screen-chip { display: inline-block; margin-bottom: 4px; }
+    .screen-log .screen-chip.skipped { color: #ffe1a4; background: #473a26; }
   </style>
 </head>
 <body>
@@ -273,7 +297,25 @@
     <section class="section" id="first-setup" aria-labelledby="setup-heading">
       <h2 id="setup-heading">처음 설정하기</h2>
       <ol class="steps panel" role="list">
-        <li><span class="step-number" aria-hidden="true">1</span><div><strong>설정 도우미에서 권한을 확인하세요</strong><p>앱 하단의 <strong>설정 → 설정 도우미</strong>에서 <strong>전화·통화 기록</strong>과 <strong>문자 보내기</strong>를 허용하세요. 알림과 배터리 사용 제한 해제는 권장 항목입니다.</p></div></li>
+        <li><span class="step-number" aria-hidden="true">1</span><div><strong>설정 도우미에서 권한을 확인하세요</strong><p>앱 하단의 <strong>설정 → 설정 도우미</strong>에서 <strong>전화·통화 기록</strong>과 <strong>문자 보내기</strong>를 허용하세요. 알림과 배터리 사용 제한 해제는 권장 항목입니다.</p>
+            <details class="screen-example">
+              <summary>설정 도우미 화면 예시 보기</summary>
+              <figure class="screen-card">
+                <div class="screen-preview" aria-hidden="true">
+                  <div class="screen-bar"><span>←</span> 메이콜백</div>
+                  <div class="screen-bar">설정 도우미</div>
+                  <p class="screen-note">필수 설정 2개를 허용해 주세요.</p>
+                  <div class="screen-rules">
+                    <div class="screen-rule"><strong>전화·통화 기록</strong><span class="screen-action">허용</span></div>
+                    <div class="screen-rule"><strong>문자 보내기</strong><span class="screen-action">허용</span></div>
+                    <div class="screen-rule"><strong>알림 · 권장</strong></div>
+                    <div class="screen-rule"><strong>배터리 사용 제한 없음 · 권장</strong></div>
+                  </div>
+                </div>
+                <figcaption>앱 화면을 재현한 예시입니다. 전화·통화 기록과 문자 보내기부터 허용하세요.</figcaption>
+              </figure>
+            </details>
+          </div></li>
         <li><span class="step-number" aria-hidden="true">2</span><div><strong>문자를 만들고 통화 유형을 선택하세요</strong><p><strong>문자 관리 → 새 문자</strong>에서 실제로 보낼 내용을 입력합니다. <strong>언제 보낼까요</strong>에서 부재중, 수신완료, 발신완료 중 원하는 유형을 선택해 저장하세요.</p>
             <details class="screen-example">
               <summary>문자 수정 화면 예시 보기</summary>
@@ -425,6 +467,22 @@
     <section class="section" id="troubleshooting" aria-labelledby="trouble-heading">
       <h2 id="trouble-heading">문자가 안 가요</h2>
       <p class="intro">발송 기록에서 실패나 건너뜀 이유를 확인한 뒤, 아래에서 해당하는 상황을 찾아보세요.</p>
+      <details class="screen-example">
+        <summary>발송 기록 화면 예시 보기</summary>
+        <figure class="screen-card">
+          <div class="screen-preview" aria-hidden="true">
+            <div class="screen-bar"><span>←</span> 메이콜백</div>
+            <div class="screen-bar">발송 기록</div>
+            <div class="screen-picks screen-log-filters"><span class="chosen">모두</span><span>발송 처리</span><span>실패</span><span>건너뜀</span></div>
+            <p class="screen-note">발송 처리는 상대방의 수신 완료를 의미하지 않아요.</p>
+            <div class="screen-rules">
+              <div class="screen-log"><span class="screen-chip skipped">건너뜀</span><br><strong>테스트 번호</strong><p>발송 안 함 시간·요일</p></div>
+              <div class="screen-log"><span class="screen-chip">발송 처리됨</span><br><strong>테스트 번호</strong><p>문자 발송 처리가 완료됐어요.</p></div>
+            </div>
+          </div>
+          <figcaption>앱 화면을 재현한 예시입니다. ‘건너뜀’ 항목을 열면 어떤 조건 때문에 보내지 않았는지 확인할 수 있어요.</figcaption>
+        </figure>
+      </details>
       <details id="problem-answer">
         <summary>스위치를 켰는데 문자가 전혀 안 가요</summary>
         <div>
